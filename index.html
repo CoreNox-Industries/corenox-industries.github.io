@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>CoreNox Industries – Präzise Desktop-Software</title>
+  <title>CoreNox Industries – Software &amp; CoreNox Workspace</title>
   <link rel="icon" type="image/png" href="logo_cx.png" />
   <style>
     :root {
@@ -12,16 +12,13 @@
       --card-hover: #26354d;
       --blue: #38BDF8;
       --green: #10B981;
+      --amber: #F59E0B;
       --text: #F8FAFC;
       --muted: #94A3B8;
       --border: rgba(148, 163, 184, 0.16);
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
@@ -29,31 +26,35 @@
       color: var(--text);
       line-height: 1.6;
       background-image:
-        radial-gradient(circle at 15% 15%, rgba(56, 189, 248, 0.12), transparent 35%),
-        radial-gradient(circle at 85% 20%, rgba(16, 185, 129, 0.10), transparent 35%);
+        radial-gradient(circle at 15% 12%, rgba(56, 189, 248, 0.12), transparent 38%),
+        radial-gradient(circle at 85% 22%, rgba(16, 185, 129, 0.10), transparent 38%);
     }
 
-    .container {
-      max-width: 1100px;
-      margin: 0 auto;
-      padding: 0 24px;
+    .container { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+
+    /* Top Bar */
+    .top-strip {
+      background: rgba(30, 41, 59, 0.9);
+      border-bottom: 1px solid var(--border);
+      font-size: 0.82rem;
+      color: var(--muted);
+      padding: 6px 0;
+      text-align: center;
     }
+
+    .top-strip a { color: var(--blue); text-decoration: none; font-weight: 600; }
+    .top-strip a:hover { text-decoration: underline; }
 
     header {
       border-bottom: 1px solid var(--border);
       backdrop-filter: blur(8px);
       position: sticky;
       top: 0;
-      background: rgba(15, 23, 42, 0.85);
+      background: rgba(15, 23, 42, 0.88);
       z-index: 100;
     }
 
-    .nav {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      height: 72px;
-    }
+    .nav { display: flex; align-items: center; justify-content: space-between; height: 72px; }
 
     .brand {
       display: flex;
@@ -63,41 +64,20 @@
       color: var(--text);
       font-weight: 700;
       font-size: 1.2rem;
-      letter-spacing: 0.3px;
     }
 
-    .brand img {
-      width: 40px;
-      height: 40px;
-      object-fit: contain;
-      border-radius: 8px;
-    }
+    .brand img { width: 40px; height: 40px; object-fit: contain; border-radius: 8px; }
+    .brand span { color: var(--blue); }
 
-    .brand span {
-      color: var(--blue);
-    }
+    .nav-links { display: flex; align-items: center; gap: 22px; }
+    .nav-links a { color: var(--muted); text-decoration: none; font-size: 0.95rem; transition: color 0.2s; }
+    .nav-links a:hover { color: var(--text); }
 
-    .nav-links {
-      display: flex;
-      align-items: center;
-      gap: 24px;
-    }
-
-    .nav-links a {
-      color: var(--muted);
-      text-decoration: none;
-      font-size: 0.95rem;
-      transition: color 0.2s;
-    }
-
-    .nav-links a:hover {
-      color: var(--text);
-    }
-
+    /* Hero */
     .hero {
-      padding: 72px 0 56px;
+      padding: 68px 0 52px;
       display: grid;
-      grid-template-columns: 1.2fr 0.8fr;
+      grid-template-columns: 1.25fr 0.75fr;
       align-items: center;
       gap: 40px;
     }
@@ -113,203 +93,127 @@
       border-radius: 999px;
       font-size: 0.85rem;
       font-weight: 600;
-      margin-bottom: 20px;
+      margin-bottom: 18px;
     }
 
     .badge-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: var(--green);
-      box-shadow: 0 0 8px var(--green);
+      width: 8px; height: 8px; border-radius: 50%;
+      background: var(--green); box-shadow: 0 0 8px var(--green);
     }
 
-    h1 {
-      font-size: 2.8rem;
-      line-height: 1.15;
-      margin-bottom: 18px;
-      letter-spacing: -0.5px;
-    }
-
+    h1 { font-size: 2.7rem; line-height: 1.15; margin-bottom: 18px; letter-spacing: -0.5px; }
     h1 .highlight {
       background: linear-gradient(90deg, var(--blue), var(--green));
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
     }
 
-    .hero p {
-      color: var(--muted);
-      font-size: 1.12rem;
-      margin-bottom: 32px;
-      max-width: 580px;
-    }
+    .hero p { color: var(--muted); font-size: 1.1rem; margin-bottom: 28px; max-width: 600px; }
 
-    .cta-group {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 14px;
-      align-items: center;
-    }
+    .cta-group { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; }
 
     .btn-primary {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
+      display: inline-flex; align-items: center; gap: 10px;
       background: linear-gradient(135deg, var(--green), #059669);
-      color: #06281e;
-      font-weight: 700;
-      padding: 14px 26px;
-      border-radius: 12px;
-      text-decoration: none;
-      font-size: 1rem;
+      color: #06281e; font-weight: 700; padding: 14px 26px;
+      border-radius: 12px; text-decoration: none; font-size: 1rem;
       box-shadow: 0 10px 25px rgba(16, 185, 129, 0.25);
       transition: transform 0.15s, box-shadow 0.15s;
     }
 
-    .btn-primary:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 14px 30px rgba(16, 185, 129, 0.35);
-    }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 14px 30px rgba(16, 185, 129, 0.35); }
 
     .btn-secondary {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      background: var(--card);
-      color: var(--text);
-      border: 1px solid var(--border);
-      font-weight: 600;
-      padding: 14px 22px;
-      border-radius: 12px;
-      text-decoration: none;
-      font-size: 0.95rem;
-      transition: background 0.2s, border-color 0.2s;
+      display: inline-flex; align-items: center; gap: 8px;
+      background: var(--card); color: var(--text); border: 1px solid var(--border);
+      font-weight: 600; padding: 14px 22px; border-radius: 12px;
+      text-decoration: none; font-size: 0.95rem; transition: background 0.2s, border-color 0.2s;
     }
 
-    .btn-secondary:hover {
-      background: var(--card-hover);
-      border-color: var(--blue);
-    }
+    .btn-secondary:hover { background: var(--card-hover); border-color: var(--blue); }
 
-    .meta-info {
-      margin-top: 14px;
-      font-size: 0.85rem;
-      color: var(--muted);
-    }
+    .meta-info { margin-top: 14px; font-size: 0.85rem; color: var(--muted); }
 
     .mascot-card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 24px;
-      padding: 32px;
-      text-align: center;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+      background: var(--card); border: 1px solid var(--border); border-radius: 24px;
+      padding: 32px; text-align: center; box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
     }
 
     .mascot-card img {
-      max-width: 240px;
-      width: 100%;
-      height: auto;
+      max-width: 220px; width: 100%; height: auto;
       filter: drop-shadow(0 12px 24px rgba(56, 189, 248, 0.2));
     }
 
-    .mascot-caption {
-      margin-top: 14px;
-      font-size: 0.9rem;
-      color: var(--muted);
-    }
+    .mascot-caption { margin-top: 14px; font-size: 0.9rem; color: var(--muted); }
 
-    .section {
-      padding: 48px 0 72px;
-    }
+    /* Sections */
+    .section { padding: 48px 0; }
+    .section-title { font-size: 1.9rem; margin-bottom: 10px; }
+    .section-subtitle { color: var(--muted); margin-bottom: 32px; max-width: 720px; }
 
-    .section-title {
-      font-size: 1.9rem;
-      margin-bottom: 10px;
-    }
-
-    .section-subtitle {
-      color: var(--muted);
-      margin-bottom: 36px;
-    }
-
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-      gap: 20px;
-    }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(245px, 1fr)); gap: 20px; }
 
     .card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 26px;
-      transition: transform 0.2s, border-color 0.2s;
+      background: var(--card); border: 1px solid var(--border); border-radius: 18px;
+      padding: 26px; transition: transform 0.2s, border-color 0.2s;
+      display: flex; flex-direction: column; justify-content: space-between;
     }
 
-    .card:hover {
-      transform: translateY(-4px);
-      border-color: rgba(56, 189, 248, 0.45);
-    }
+    .card:hover { transform: translateY(-4px); border-color: rgba(56, 189, 248, 0.45); }
 
     .icon-box {
-      width: 44px;
-      height: 44px;
-      border-radius: 12px;
-      background: rgba(56, 189, 248, 0.14);
-      color: var(--blue);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 1.3rem;
-      margin-bottom: 16px;
+      width: 44px; height: 44px; border-radius: 12px;
+      background: rgba(56, 189, 248, 0.14); color: var(--blue);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.3rem; margin-bottom: 16px;
     }
 
-    .card h3 {
-      font-size: 1.15rem;
-      margin-bottom: 8px;
+    .card h3 { font-size: 1.15rem; margin-bottom: 8px; }
+    .card p { color: var(--muted); font-size: 0.95rem; }
+
+    /* Workspace Banner & Status Pills */
+    .workspace-box {
+      background: linear-gradient(135deg, rgba(30, 41, 59, 0.95), rgba(15, 23, 42, 0.95));
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      border-radius: 22px;
+      padding: 36px;
+      margin-bottom: 28px;
     }
 
-    .card p {
-      color: var(--muted);
-      font-size: 0.95rem;
+    .pill-live, .pill-dev {
+      display: inline-block; font-size: 0.78rem; font-weight: 700;
+      padding: 4px 10px; border-radius: 999px; margin-bottom: 12px; width: fit-content;
     }
 
-    footer {
-      border-top: 1px solid var(--border);
-      padding: 32px 0;
-      color: var(--muted);
-      font-size: 0.9rem;
-    }
+    .pill-live { background: rgba(16, 185, 129, 0.16); color: var(--green); border: 1px solid rgba(16, 185, 129, 0.35); }
+    .pill-dev { background: rgba(245, 158, 11, 0.14); color: var(--amber); border: 1px solid rgba(245, 158, 11, 0.35); }
 
-    .footer-inner {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 16px;
+    .card-link {
+      display: inline-block; margin-top: 16px; color: var(--blue);
+      text-decoration: none; font-weight: 600; font-size: 0.92rem;
     }
+    .card-link:hover { text-decoration: underline; }
+
+    /* Footer */
+    footer { border-top: 1px solid var(--border); padding: 36px 0; color: var(--muted); font-size: 0.9rem; margin-top: 24px; }
+    .footer-inner { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; }
+    .footer-links { display: flex; flex-wrap: wrap; gap: 18px; }
+    .footer-links a { color: var(--muted); text-decoration: none; }
+    .footer-links a:hover { color: var(--blue); }
 
     @media (max-width: 820px) {
-      .hero {
-        grid-template-columns: 1fr;
-        text-align: center;
-        padding-top: 48px;
-      }
-      .hero p {
-        margin-left: auto;
-        margin-right: auto;
-      }
-      .cta-group {
-        justify-content: center;
-      }
-      h1 {
-        font-size: 2.2rem;
-      }
+      .hero { grid-template-columns: 1fr; text-align: center; padding-top: 44px; }
+      .hero p { margin-left: auto; margin-right: auto; }
+      .cta-group { justify-content: center; }
+      h1 { font-size: 2.15rem; }
     }
   </style>
 </head>
 <body>
+
+  <div class="top-strip">
+    Eine Software-Marke von <a id="top-parent-link" href="#" target="_blank" rel="noopener">Sedrid &amp; Exposito Entertainment</a> • Abenteuer. Orte. Technik.
+  </div>
 
   <header>
     <div class="container nav">
@@ -318,94 +222,178 @@
         <div>CoreNox <span>Industries</span></div>
       </a>
       <nav class="nav-links">
-        <a href="#features">Funktionen</a>
-        <a href="#download">Download</a>
-        <a id="nav-releases" href="#">Releases</a>
+        <a href="#workspace">Workspace</a>
+        <a href="#chrono">CoreNox Chrono</a>
+        <a href="#studio">Studio</a>
+        <a id="nav-releases" href="#" target="_blank" rel="noopener">Releases</a>
       </nav>
     </div>
   </header>
 
   <main class="container">
+    <!-- Hero -->
     <section class="hero">
       <div>
         <div class="badge">
           <span class="badge-dot"></span>
-          CoreNox Chrono v1.0.0 für Windows verfügbar
+          Erstes Modul live: CoreNox Chrono v1.0.0
         </div>
-        <h1>Präzise Zeitmessung im <span class="highlight">Dark-Sky-Design</span>.</h1>
+        <h1>Moderne Desktop-Tools für den <span class="highlight">CoreNox Workspace</span>.</h1>
         <p>
-          <strong>CoreNox Chrono</strong> ist deine kostenlose Desktop-Software für exakte Stoppuhren, parallele Multi-Timer und ein schwebendes Mini-Widget – schnell, schlank und direkt startklar.
+          Wir entwickeln den <strong>CoreNox Workspace</strong> – eine modulare All-in-One-Plattform für deinen Arbeitsalltag. Während der komplette Workspace noch in Entwicklung ist, kannst du dir mit <strong>CoreNox Chrono</strong> das erste Werkzeug schon heute komplett kostenlos herunterladen!
         </p>
-        <div class="cta-group" id="download">
+        <div class="cta-group" id="chrono">
           <a class="btn-primary" id="download-btn" href="#">
-            ⬇ Kostenlos für Windows herunterladen
+            ⬇ CoreNox Chrono herunterladen (v1.0.0)
           </a>
           <a class="btn-secondary" id="releases-btn" href="#" target="_blank" rel="noopener">
-            Alle Versionen ansehen
+            Alle Releases ansehen
           </a>
         </div>
         <div class="meta-info">
-          Kostenlos • Windows 10 / 11 • Inklusive Installer &amp; Auto-Update-Prüfung
+          100 % Kostenlos • Windows 10 / 11 • Eigenständige Desktop-App mit Auto-Updater
         </div>
       </div>
 
       <div class="mascot-card">
         <img src="mascot_heart.png" alt="CoreNox Maskottchen" />
-        <div class="mascot-caption">Entwickelt mit Leidenschaft von <strong>CoreNox Industries</strong></div>
+        <div class="mascot-caption">Entwickelt von <strong>CoreNox Industries</strong><br />Ein Studio von Sedrid &amp; Exposito Entertainment</div>
       </div>
     </section>
 
-    <section class="section" id="features">
-      <h2 class="section-title">Alles drin für deinen Workflow</h2>
-      <p class="section-subtitle">Durchdachte Werkzeuge ohne unnötigen Ballast.</p>
+    <!-- CoreNox Workspace Roadmap -->
+    <section class="section" id="workspace">
+      <div class="workspace-box">
+        <span class="pill-dev">🚧 In aktiver Entwicklung</span>
+        <h2 class="section-title">Die Vision: CoreNox Workspace</h2>
+        <p class="section-subtitle" style="margin-bottom: 0;">
+          Der <strong>CoreNox Workspace</strong> befindet sich aktuell noch im Aufbau. Unser Ziel: Viele hilfreiche Werkzeuge sauber unter einer Oberfläche vereinen. Jedes Modul entsteht Schritt für Schritt – und <strong>CoreNox Chrono</strong> macht als kostenlose Auskopplung den Anfang.
+        </p>
+      </div>
 
       <div class="grid">
         <div class="card">
-          <div class="icon-box">⏱️</div>
-          <h3>Präzisions-Stoppuhr</h3>
-          <p>Millisekundengenaue Zeitmessung mit übersichtlicher Rundenzeiten-Tabelle und direktem CSV-Export für deine Auswertungen.</p>
+          <div>
+            <span class="pill-live">✅ Jetzt verfügbar</span>
+            <h3>CoreNox Chrono</h3>
+            <p>Präzisions-Stoppuhr mit Rundenzeiten &amp; CSV-Export, Multi-Timer mit Vorlagen, eigenen Alarm-Sounds und schwebendem Mini-Widget.</p>
+          </div>
+          <a class="card-link" id="card-download-btn" href="#">⬇ Setup für Windows laden →</a>
         </div>
 
         <div class="card">
-          <div class="icon-box">⏲️</div>
-          <h3>Multi-Timer &amp; Vorlagen</h3>
-          <p>Starte mehrere Countdowns gleichzeitig und speichere deine wichtigsten Zeitintervalle als wiederverwendbare Vorlagen.</p>
+          <div>
+            <span class="pill-dev">🛠️ Geplant</span>
+            <h3>CoreNox Notes &amp; Tasks</h3>
+            <p>Schnelle Projektnotizen, Checklisten und Tagesplaner nahtlos im einheitlichen Dark-Sky-Design – aktuell noch in Planung.</p>
+          </div>
+          <span class="meta-info">Kommt in einer späteren Version</span>
         </div>
 
         <div class="card">
-          <div class="icon-box">🔔</div>
-          <h3>Eigene Alarm-Sounds</h3>
-          <p>Wähle aus integrierten Signaltönen oder hinterlege deine eigenen Audiodateien für jeden Timer individuell.</p>
+          <div>
+            <span class="pill-dev">🛠️ Geplant</span>
+            <h3>Weitere Workspace-Tools</h3>
+            <p>Neue Utilities für Produktivität, Medien und System-Alltag werden nach und nach programmiert und in den Workspace integriert.</p>
+          </div>
+          <span class="meta-info">Offene Roadmap</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- CoreNox Chrono Details -->
+    <section class="section">
+      <h2 class="section-title">Was CoreNox Chrono schon heute kann</h2>
+      <p class="section-subtitle">Schlank, werbefrei und direkt einsatzbereit auf deinem Windows-PC.</p>
+
+      <div class="grid">
+        <div class="card">
+          <div>
+            <div class="icon-box">⏱️</div>
+            <h3>Präzisions-Stoppuhr</h3>
+            <p>Millisekundengenaue Zeitmessung mit übersichtlicher Rundenzeiten-Tabelle und direktem CSV-Export.</p>
+          </div>
         </div>
 
         <div class="card">
-          <div class="icon-box">📌</div>
-          <h3>Schwebendes Mini-Widget</h3>
-          <p>Behalte laufende Zeiten im kompakten Always-on-Top-Fenster immer im Blick – beim Arbeiten, Streamen oder Gaming.</p>
+          <div>
+            <div class="icon-box">⏲️</div>
+            <h3>Multi-Timer &amp; Vorlagen</h3>
+            <p>Starte mehrere Countdowns parallel und speichere häufig genutzte Zeiten als eigene Vorlagen.</p>
+          </div>
         </div>
+
+        <div class="card">
+          <div>
+            <div class="icon-box">🔔</div>
+            <h3>Eigene Alarm-Sounds</h3>
+            <p>Nutze integrierte Signaltöne oder wähle deine eigenen Audiodateien für jeden Timer individuell aus.</p>
+          </div>
+        </div>
+
+        <div class="card">
+          <div>
+            <div class="icon-box">📌</div>
+            <h3>Schwebendes Mini-Widget</h3>
+            <p>Behalte laufende Zeiten im kompakten Always-on-Top-Fenster immer im Blick – beim Arbeiten oder Gaming.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Studio & YouTube -->
+    <section class="section" id="studio">
+      <h2 class="section-title">Über CoreNox Industries</h2>
+      <p class="section-subtitle">
+        <strong>CoreNox Industries</strong> ist die Software-Sparte von <strong>Sedrid &amp; Exposito Entertainment</strong>. Auf unserem Hauptkanal nehmen wir euch mit durch <em>Abenteuer, Orte und Technik</em> – und bald bekommt CoreNox Industries zusätzlich einen eigenen Kanal für Software-Updates &amp; Devlogs!
+      </p>
+      <div class="cta-group">
+        <a class="btn-secondary" id="yt-main-btn" href="#" target="_blank" rel="noopener">
+          ▶ YouTube: Sedrid &amp; Exposito Entertainment
+        </a>
+        <span class="btn-secondary" style="opacity: 0.7; cursor: default;">
+          🎬 YouTube: CoreNox Industries (bald verfügbar)
+        </span>
       </div>
     </section>
   </main>
 
   <footer>
     <div class="container footer-inner">
-      <div>© 2026 CoreNox Industries. Alle Rechte vorbehalten.</div>
-      <div>Kostenlose Desktop-Software • Made in Germany</div>
+      <div>© 2026 CoreNox Industries • Eine Marke von Sedrid &amp; Exposito Entertainment</div>
+      <div class="footer-links">
+        <a href="impressum.html">Impressum</a>
+        <a href="datenschutz.html">Datenschutz</a>
+        <a id="footer-releases" href="#" target="_blank" rel="noopener">GitHub Releases</a>
+      </div>
     </div>
   </footer>
 
   <script>
     (function () {
-      const base = "https://github.com";
-      const dlBtn = document.getElementById("download-btn");
-      const relBtn = document.getElementById("releases-btn");
-      const navRel = document.getElementById("nav-releases");
+      const gh = "https://github.com";
+      const repoPath = "/CoreNox-Industries/corenox-industries.github.io/releases";
+      const releasesUrl = gh + repoPath;
+      const downloadUrl = releasesUrl + "/latest/download/CoreNoxChrono-Setup.exe";
+      const ytUrl = "https://www.youtube.com/user/MrSedrid";
 
-      if (dlBtn) dlBtn.href = base + "/latest/download/CoreNoxChrono-Setup.exe";
-      if (relBtn) relBtn.href = base;
-      if (navRel) navRel.href = base;
+      ["download-btn", "card-download-btn"].forEach(function (id) {
+        const el = document.getElementById(id);
+        if (el) el.href = downloadUrl;
+      });
+
+      ["releases-btn", "nav-releases", "footer-releases"].forEach(function (id) {
+        const el = document.getElementById(id);
+        if (el) el.href = releasesUrl;
+      });
+
+      ["top-parent-link", "yt-main-btn"].forEach(function (id) {
+        const el = document.getElementById(id);
+        if (el) el.href = ytUrl;
+      });
     })();
   </script>
 
 </body>
 </html>
+
