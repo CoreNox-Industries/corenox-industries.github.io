@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CoreNox Chrono – Kostenlose Stoppuhr &amp; Multi-Timer für Windows</title>
+  <link rel="icon" type="image/png" href="logo_cx.png" />
+  <style>
+    :root {
+      --bg: #0F172A;
+      --card: #1E293B;
+      --card-hover: #26354d;
+      --blue: #38BDF8;
+      --green: #10B981;
+      --amber: #F59E0B;
+      --text: #F8FAFC;
+      --muted: #94A3B8;
+      --border: rgba(148, 163, 184, 0.16);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      background-image:
+        radial-gradient(circle at 15% 12%, rgba(56, 189, 248, 0.12), transparent 38%),
+        radial-gradient(circle at 85% 22%, rgba(16, 185, 129, 0.10), transparent 38%);
+    }
+
+    .container { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+
+    header {
+      border-bottom: 1px solid var(--border);
+      backdrop-filter: blur(8px);
+      position: sticky;
+      top: 0;
+      background: rgba(15, 23, 42, 0.88);
+      z-index: 100;
+    }
+
+    .nav { display: flex; align-items: center; justify-content: space-between; height: 72px; }
+
+    .brand {
+      display: flex; align-items: center; gap: 12px;
+      text-decoration: none; color: var(--text); font-weight: 700; font-size: 1.2rem;
+    }
+    .brand img { width: 40px; height: 40px; object-fit: contain; border-radius: 8px; }
+    .brand span { color: var(--blue); }
+
+    .nav-links { display: flex; align-items: center; gap: 22px; }
+    .nav-links a { color: var(--muted); text-decoration: none; font-size: 0.95rem; transition: color 0.2s; }
+    .nav-links a:hover { color: var(--text); }
+
+    /* Hero */
+    .product-hero { padding: 60px 0 36px; text-align: center; max-width: 840px; margin: 0 auto; }
+
+    .badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(16, 185, 129, 0.14); border: 1px solid rgba(16, 185, 129, 0.35);
+      color: var(--green); padding: 6px 14px; border-radius: 999px;
+      font-size: 0.85rem; font-weight: 600; margin-bottom: 18px;
+    }
+
+    h1 { font-size: 2.8rem; line-height: 1.15; margin-bottom: 16px; }
+    h1 .highlight {
+      background: linear-gradient(90deg, var(--blue), var(--green));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .lead { color: var(--muted); font-size: 1.12rem; margin-bottom: 20px; }
+
+    /* Sections */
+    .section { padding: 40px 0; }
+    .section-title { font-size: 1.85rem; margin-bottom: 10px; }
+    .section-subtitle { color: var(--muted); margin-bottom: 28px; }
+
+    .screenshots-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 24px;
+    }
+
+    .screen-card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 20px;
+      padding: 16px; box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
+    }
+
+    .screen-card img {
+      width: 100%; height: auto; border-radius: 12px; display: block;
+      border: 1px solid rgba(148, 163, 184, 0.2);
+    }
+
+    .screen-caption { margin-top: 12px; font-size: 0.9rem; color: var(--muted); text-align: center; }
+
+    /* Features */
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(245px, 1fr)); gap: 20px; }
+
+    .card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 18px;
+      padding: 26px; transition: transform 0.2s, border-color 0.2s;
+    }
+    .card:hover { transform: translateY(-4px); border-color: rgba(56, 189, 248, 0.45); }
+
+    .icon-box {
+      width: 44px; height: 44px; border-radius: 12px;
+      background: rgba(56, 189, 248, 0.14); color: var(--blue);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.3rem; margin-bottom: 16px;
+    }
+    .card h3 { font-size: 1.15rem; margin-bottom: 8px; }
+    .card p { color: var(--muted); font-size: 0.95rem; }
+
+    /* Download Box & SmartScreen Hinweis */
+    .download-box {
+      background: linear-gradient(135deg, rgba(30, 41, 59, 0.96), rgba(15, 23, 42, 0.96));
+      border: 1px solid rgba(16, 185, 129, 0.4);
+      border-radius: 24px;
+      padding: 44px 32px;
+      text-align: center;
+      margin: 24px 0 48px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4);
+    }
+
+    .cta-group { display: flex; flex-wrap: wrap; gap: 14px; justify-content: center; margin-top: 24px; }
+
+    .btn-primary {
+      display: inline-flex; align-items: center; gap: 10px;
+      background: linear-gradient(135deg, var(--green), #059669);
+      color: #06281e; font-weight: 700; padding: 15px 28px;
+      border-radius: 12px; text-decoration: none; font-size: 1.05rem;
+      box-shadow: 0 10px 25px rgba(16, 185, 129, 0.25);
+      transition: transform 0.15s, box-shadow 0.15s;
+    }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 14px 30px rgba(16, 185, 129, 0.35); }
+
+    .btn-secondary {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: var(--card); color: var(--text); border: 1px solid var(--border);
+      font-weight: 600; padding: 15px 22px; border-radius: 12px;
+      text-decoration: none; font-size: 0.95rem; transition: background 0.2s, border-color 0.2s;
+    }
+    .btn-secondary:hover { background: var(--card-hover); border-color: var(--blue); }
+
+    .meta-info { margin-top: 16px; font-size: 0.85rem; color: var(--muted); }
+
+    .install-notice {
+      max-width: 760px;
+      margin: 32px auto 0;
+      text-align: left;
+      background: rgba(245, 158, 11, 0.08);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      border-radius: 16px;
+      padding: 22px 24px;
+    }
+
+    .install-notice h4 {
+      color: var(--amber);
+      font-size: 1.05rem;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .install-notice p {
+      color: var(--muted);
+      font-size: 0.92rem;
+      margin-bottom: 10px;
+    }
+
+    .install-notice ol {
+      margin-left: 20px;
+      color: var(--text);
+      font-size: 0.92rem;
+    }
+
+    .install-notice li { margin-bottom: 4px; }
+
+    footer { border-top: 1px solid var(--border); padding: 36px 0; color: var(--muted); font-size: 0.9rem; }
+    .footer-inner { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; }
+    .footer-links { display: flex; flex-wrap: wrap; gap: 18px; }
+    .footer-links a { color: var(--muted); text-decoration: none; }
+    .footer-links a:hover { color: var(--blue); }
+
+    @media (max-width: 720px) { h1 { font-size: 2.1rem; } }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container nav">
+      <a href="index.html" class="brand">
+        <img src="logo_cx.png" alt="CoreNox Industries Logo" />
+        <div>CoreNox <span>Industries</span></div>
+      </a>
+      <nav class="nav-links">
+        <a href="index.html">← Zurück zur Übersicht</a>
+        <a href="#screenshots">Screenshots</a>
+        <a href="#funktionen">Funktionen</a>
+        <a href="#download">Download</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Produkt-Kopfbereich -->
+    <section class="product-hero">
+      <div class="badge">Kostenloses Werkzeug aus dem kommenden CoreNox Workspace</div>
+      <h1><span class="highlight">CoreNox Chrono</span> für Windows</h1>
+      <p class="lead">
+        Präzise Zeitmessung im kontraststarken Dark-Sky-Design: CoreNox Chrono vereint eine millisekundengenaue Stoppuhr, parallele Multi-Timer, eigene Alarm-Sounds, Mehrsprachigkeit und ein schwebendes Mini-Widget in einer schnellen Desktop-App.
+      </p>
+    </section>
+
+    <!-- Screenshots -->
+    <section class="section" id="screenshots">
+      <h2 class="section-title">Einblick in die Oberfläche</h2>
+      <p class="section-subtitle">Übersichtliche Bedienung mit direktem Wechsel zwischen Stoppuhr, Multi-Timer und Mini-Widget.</p>
+
+      <div class="screenshots-grid">
+        <div class="screen-card">
+          <img src="chrono_screen1.png" alt="CoreNox Chrono Stoppuhr mit Rundenzeiten und CSV-Export" />
+          <div class="screen-caption"><strong>Präzisions-Stoppuhr:</strong> Millisekunden-Anzeige, Leertasten-Steuerung, Rundenzeiten-Tabelle &amp; CSV-Export</div>
+        </div>
+
+        <div class="screen-card">
+          <img src="chrono_screen2.png" alt="CoreNox Chrono Multi-Timer mit Vorlagen und eigenen Alarmtönen" />
+          <div class="screen-caption"><strong>Multi-Timer &amp; Vorlagen:</strong> Schnellstart-Vorlagen, individuelle Alarmtöne und beliebig viele parallele Timer</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Ausführliche Funktionsbeschreibung -->
+    <section class="section" id="funktionen">
+      <h2 class="section-title">Alle Funktionen im Detail</h2>
+      <p class="section-subtitle">Durchdachte Werkzeuge für Alltag, Studium, Sport, Streaming und Gaming.</p>
+
+      <div class="grid">
+        <div class="card">
+          <div class="icon-box">⏱️</div>
+          <h3>Präzisions-Stoppuhr &amp; CSV-Export</h3>
+          <p>Miss Zeiten auf die Hundertstelsekunde genau – bequem per Maus oder direkt mit der <strong>Leertaste</strong>. Erfasse Rundenzeiten mit der <strong>R-Taste</strong>, kopiere die Werte in die Zwischenablage oder exportiere alles als saubere <strong>CSV-Datei</strong>.</p>
+        </div>
+
+        <div class="card">
+          <div class="icon-box">⏲️</div>
+          <h3>Multi-Timer &amp; Schnell-Vorlagen</h3>
+          <p>Starte mehrere Countdowns gleichzeitig (z. B. Fokus-Block, Kurzpause oder Tee/Kaffee). Häufig genutzte Zeitintervalle speicherst du mit einem Klick als eigene Vorlage und startest sie jederzeit sofort.</p>
+        </div>
+
+        <div class="card">
+          <div class="icon-box">🔔</div>
+          <h3>Eigene Alarm-Sounds</h3>
+          <p>Nutze den integrierten <em>CoreNox Chime</em> oder lade deine eigenen Audiodateien (<code>+ Ton</code> / <code>Töne laden</code>), teste sie direkt vorab und weise jedem Timer seinen individuellen Sound zu.</p>
+        </div>
+
+        <div class="card">
+          <div class="icon-box">📌</div>
+          <h3>Schwebendes Mini-Widget &amp; „Oben“</h3>
+          <p>Hefte das Fenster mit <strong>„Oben“</strong> über andere Programme oder wechsle in das kompakte <strong>Mini-Widget</strong>, um laufende Zeiten beim Arbeiten oder Zocken immer dezent im Blick zu behalten.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Download-Bereich ganz unten -->
+    <section class="download-box" id="download">
+      <h2 class="section-title">Jetzt kostenlos herunterladen</h2>
+      <p class="section-subtitle" style="margin: 0 auto 12px; max-width: 640px;">
+        Lade dir die aktuelle Version <strong>v1.0.0</strong> von CoreNox Chrono direkt als Windows-Installer herunter – 100 % kostenlos, werbefrei und inklusive automatischer Update-Prüfung.
+      </p>
+
+      <div class="cta-group">
+        <a class="btn-primary" id="download-btn" href="#">
+          ⬇ CoreNoxChrono-Setup.exe herunterladen (v1.0.0)
+        </a>
+        <a class="btn-secondary" id="releases-btn" href="#" target="_blank" rel="noopener">
+          Alle Versionen &amp; Releases
+        </a>
+      </div>
+
+      <div class="meta-info">
+        Version 1.0.0 • Windows 10 / 11 (64-Bit) • Freeware von CoreNox Industries
+      </div>
+
+      <!-- Wichtiger Hinweis zur Erstinstallation (Windows SmartScreen) -->
+      <div class="install-notice">
+        <h4>⚠️ Wichtiger Hinweis zur Erstinstallation (Windows-Schutzmeldung)</h4>
+        <p>
+          Da <strong>CoreNox Chrono</strong> ein kostenloses Indie-Projekt ist und aktuell noch über kein kostenpflichtiges Hersteller-Zertifikat von Microsoft (oder später Apple) verfügt, zeigt Windows beim ersten Start des Installers standardmäßig die Warnmeldung <em>„Der Computer wurde durch Windows geschützt“</em> an.
+        </p>
+        <ol>
+          <li>Klicke im blauen Windows-Hinweisfenster links auf <strong>„Weitere Informationen“</strong>.</li>
+          <li>Klicke anschließend unten auf den Button <strong>„Trotzdem ausführen“</strong>.</li>
+          <li>Danach startet der ganz normale CoreNox-Chrono-Installer wie gewohnt.</li>
+        </ol>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div>© 2026 CoreNox Industries • Eine Marke von Sedrid &amp; Exposito Entertainment</div>
+      <div class="footer-links">
+        <a href="index.html">Startseite</a>
+        <a href="impressum.html">Impressum</a>
+        <a href="datenschutz.html">Datenschutz</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const gh = "https://github.com";
+      const repoPath = "/CoreNox-Industries/corenox-industries.github.io/releases";
+      const releasesUrl = gh + repoPath;
+      const downloadUrl = releasesUrl + "/latest/download/CoreNoxChrono-Setup.exe";
+
+      const dlBtn = document.getElementById("download-btn");
+      const relBtn = document.getElementById("releases-btn");
+
+      if (dlBtn) dlBtn.href = downloadUrl;
+      if (relBtn) relBtn.href = releasesUrl;
+    })();
+  </script>
+
+</body>
+</html>
