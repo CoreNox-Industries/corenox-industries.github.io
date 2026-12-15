@@ -55,13 +55,24 @@
     .nav-links a:hover { color: var(--text); }
 
     /* Hero */
-    .product-hero { padding: 60px 0 36px; text-align: center; max-width: 840px; margin: 0 auto; }
+    .product-hero { padding: 56px 0 36px; text-align: center; max-width: 860px; margin: 0 auto; }
+
+    .badge-row {
+      display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-bottom: 18px;
+    }
 
     .badge {
       display: inline-flex; align-items: center; gap: 8px;
       background: rgba(16, 185, 129, 0.14); border: 1px solid rgba(16, 185, 129, 0.35);
       color: var(--green); padding: 6px 14px; border-radius: 999px;
-      font-size: 0.85rem; font-weight: 600; margin-bottom: 18px;
+      font-size: 0.85rem; font-weight: 600;
+    }
+
+    .counter-badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(56, 189, 248, 0.14); border: 1px solid rgba(56, 189, 248, 0.35);
+      color: var(--blue); padding: 6px 14px; border-radius: 999px;
+      font-size: 0.85rem; font-weight: 700;
     }
 
     h1 { font-size: 2.8rem; line-height: 1.15; margin-bottom: 16px; }
@@ -71,7 +82,7 @@
       -webkit-text-fill-color: transparent;
     }
 
-    .lead { color: var(--muted); font-size: 1.12rem; margin-bottom: 20px; }
+    .lead { color: var(--muted); font-size: 1.12rem; margin-bottom: 26px; }
 
     /* Sections */
     .section { padding: 40px 0; }
@@ -125,7 +136,7 @@
       box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4);
     }
 
-    .cta-group { display: flex; flex-wrap: wrap; gap: 14px; justify-content: center; margin-top: 24px; }
+    .cta-group { display: flex; flex-wrap: wrap; gap: 14px; justify-content: center; margin-top: 20px; }
 
     .btn-primary {
       display: inline-flex; align-items: center; gap: 10px;
@@ -145,7 +156,7 @@
     }
     .btn-secondary:hover { background: var(--card-hover); border-color: var(--blue); }
 
-    .meta-info { margin-top: 16px; font-size: 0.85rem; color: var(--muted); }
+    .meta-info { margin-top: 14px; font-size: 0.85rem; color: var(--muted); }
 
     .install-notice {
       max-width: 760px;
@@ -166,18 +177,8 @@
       gap: 8px;
     }
 
-    .install-notice p {
-      color: var(--muted);
-      font-size: 0.92rem;
-      margin-bottom: 10px;
-    }
-
-    .install-notice ol {
-      margin-left: 20px;
-      color: var(--text);
-      font-size: 0.92rem;
-    }
-
+    .install-notice p { color: var(--muted); font-size: 0.92rem; margin-bottom: 10px; }
+    .install-notice ol { margin-left: 20px; color: var(--text); font-size: 0.92rem; }
     .install-notice li { margin-bottom: 4px; }
 
     footer { border-top: 1px solid var(--border); padding: 36px 0; color: var(--muted); font-size: 0.9rem; }
@@ -201,19 +202,35 @@
         <a href="index.html">← Zurück zur Übersicht</a>
         <a href="#screenshots">Screenshots</a>
         <a href="#funktionen">Funktionen</a>
-        <a href="#download">Download</a>
+        <a href="releases.html">Versionen</a>
       </nav>
     </div>
   </header>
 
   <main class="container">
-    <!-- Produkt-Kopfbereich -->
+    <!-- Produkt-Kopfbereich MIT Download-Button & Live-Counter -->
     <section class="product-hero">
-      <div class="badge">Kostenloses Werkzeug aus dem kommenden CoreNox Workspace</div>
+      <div class="badge-row">
+        <div class="badge">Kostenloses Werkzeug aus dem kommenden CoreNox Workspace</div>
+        <div class="counter-badge" id="download-counter">📥 Downloads werden geladen…</div>
+      </div>
+
       <h1><span class="highlight">CoreNox Chrono</span> für Windows</h1>
       <p class="lead">
         Präzise Zeitmessung im kontraststarken Dark-Sky-Design: CoreNox Chrono vereint eine millisekundengenaue Stoppuhr, parallele Multi-Timer, eigene Alarm-Sounds, Mehrsprachigkeit und ein schwebendes Mini-Widget in einer schnellen Desktop-App.
       </p>
+
+      <div class="cta-group">
+        <a class="btn-primary js-download-btn" href="#">
+          ⬇ Kostenlos herunterladen (v1.0.0)
+        </a>
+        <a class="btn-secondary" href="#download">
+          ℹ️ Installationshinweis lesen
+        </a>
+      </div>
+      <div class="meta-info">
+        Windows 10 / 11 (64-Bit) • Freeware • <span class="js-counter-text">Live-Download-Zähler aktiv</span>
+      </div>
     </section>
 
     <!-- Screenshots -->
@@ -274,16 +291,16 @@
       </p>
 
       <div class="cta-group">
-        <a class="btn-primary" id="download-btn" href="#">
+        <a class="btn-primary js-download-btn" href="#">
           ⬇ CoreNoxChrono-Setup.exe herunterladen (v1.0.0)
         </a>
-        <a class="btn-secondary" id="releases-btn" href="#" target="_blank" rel="noopener">
-          Alle Versionen &amp; Releases
+        <a class="btn-secondary" href="releases.html">
+          Alle Versionen &amp; Changelog
         </a>
       </div>
 
       <div class="meta-info">
-        Version 1.0.0 • Windows 10 / 11 (64-Bit) • Freeware von CoreNox Industries
+        Version 1.0.0 • Windows 10 / 11 (64-Bit) • <strong class="js-counter-text">–</strong>
       </div>
 
       <!-- Wichtiger Hinweis zur Erstinstallation (Windows SmartScreen) -->
@@ -306,6 +323,7 @@
       <div>© 2026 CoreNox Industries • Eine Marke von Sedrid &amp; Exposito Entertainment</div>
       <div class="footer-links">
         <a href="index.html">Startseite</a>
+        <a href="releases.html">Versionen</a>
         <a href="impressum.html">Impressum</a>
         <a href="datenschutz.html">Datenschutz</a>
       </div>
@@ -315,15 +333,39 @@
   <script>
     (function () {
       const gh = "https://github.com";
-      const repoPath = "/CoreNox-Industries/corenox-industries.github.io/releases";
-      const releasesUrl = gh + repoPath;
-      const downloadUrl = releasesUrl + "/latest/download/CoreNoxChrono-Setup.exe";
+      const ownerRepo = "/CoreNox-Industries/corenox-industries.github.io";
+      const downloadUrl = gh + ownerRepo + "/releases/latest/download/CoreNoxChrono-Setup.exe";
+      const apiUrl = "https://github.com" + ownerRepo + "/releases";
 
-      const dlBtn = document.getElementById("download-btn");
-      const relBtn = document.getElementById("releases-btn");
+      document.querySelectorAll(".js-download-btn").forEach(function (btn) {
+        btn.href = downloadUrl;
+      });
 
-      if (dlBtn) dlBtn.href = downloadUrl;
-      if (relBtn) relBtn.href = releasesUrl;
+      // Echte Download-Zahlen direkt über die GitHub-API abrufen
+      fetch(apiUrl)
+        .then(function (res) { return res.json(); })
+        .then(function (releases) {
+          let total = 0;
+          if (Array.isArray(releases)) {
+            releases.forEach(function (rel) {
+              if (Array.isArray(rel.assets)) {
+                rel.assets.forEach(function (asset) {
+                  total += asset.download_count || 0;
+                });
+              }
+            });
+          }
+          const label = total === 1 ? "1 Download" : total.toLocaleString("de-DE") + " Downloads";
+          const topBadge = document.getElementById("download-counter");
+          if (topBadge) topBadge.textContent = "📥 " + label;
+          document.querySelectorAll(".js-counter-text").forEach(function (el) {
+            el.textContent = label + " insgesamt";
+          });
+        })
+        .catch(function () {
+          const topBadge = document.getElementById("download-counter");
+          if (topBadge) topBadge.textContent = "📥 Offizieller GitHub-Download";
+        });
     })();
   </script>
 
