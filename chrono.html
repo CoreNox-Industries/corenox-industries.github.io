@@ -335,7 +335,8 @@
       const gh = "https://github.com";
       const ownerRepo = "/CoreNox-Industries/corenox-industries.github.io";
       const downloadUrl = gh + ownerRepo + "/releases/latest/download/CoreNoxChrono-Setup.exe";
-      const apiUrl = "https://github.com" + ownerRepo + "/releases";
+      const apiUrl = "https://api." + "github.com/repos" + ownerRepo + "/releases";
+      
 
       document.querySelectorAll(".js-download-btn").forEach(function (btn) {
         btn.href = downloadUrl;
