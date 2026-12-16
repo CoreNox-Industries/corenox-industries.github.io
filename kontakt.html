@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kontakt – CoreNox Industries</title>
+  <link rel="icon" type="image/png" href="logo_cx.png" />
+  <style>
+    :root {
+      --bg: #0F172A;
+      --card: #1E293B;
+      --blue: #38BDF8;
+      --green: #10B981;
+      --text: #F8FAFC;
+      --muted: #94A3B8;
+      --border: rgba(148, 163, 184, 0.16);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      background-image:
+        radial-gradient(circle at 15% 12%, rgba(56, 189, 248, 0.12), transparent 38%),
+        radial-gradient(circle at 85% 22%, rgba(16, 185, 129, 0.10), transparent 38%);
+    }
+
+    .container { max-width: 760px; margin: 0 auto; padding: 0 24px; }
+
+    header { border-bottom: 1px solid var(--border); background: rgba(15, 23, 42, 0.92); }
+    .nav { display: flex; align-items: center; justify-content: space-between; height: 72px; }
+    .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; color: var(--text); font-weight: 700; font-size: 1.2rem; }
+    .brand img { width: 40px; height: 40px; object-fit: contain; border-radius: 8px; }
+    .brand span { color: var(--blue); }
+    .nav-links a { color: var(--muted); text-decoration: none; font-size: 0.95rem; }
+    .nav-links a:hover { color: var(--text); }
+
+    .contact-box {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 22px; padding: 40px; margin: 48px 0 64px;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
+    }
+
+    h1 { font-size: 2.2rem; margin-bottom: 10px; color: var(--blue); }
+    .subtitle { color: var(--muted); margin-bottom: 28px; }
+
+    .form-group { margin-bottom: 18px; }
+    label { display: block; font-size: 0.9rem; font-weight: 600; margin-bottom: 6px; color: var(--text); }
+
+    input, textarea, select {
+      width: 100%;
+      background: #0F172A;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 16px;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.98rem;
+      transition: border-color 0.2s;
+    }
+
+    input:focus, textarea:focus, select:focus {
+      outline: none;
+      border-color: var(--blue);
+    }
+
+    textarea { min-height: 140px; resize: vertical; }
+
+    .btn-submit {
+      display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+      width: 100%;
+      background: linear-gradient(135deg, var(--green), #059669);
+      color: #06281e; font-weight: 700; padding: 15px 28px;
+      border: none; border-radius: 12px; font-size: 1.05rem; cursor: pointer;
+      box-shadow: 0 10px 25px rgba(16, 185, 129, 0.25);
+      transition: transform 0.15s, box-shadow 0.15s;
+    }
+    .btn-submit:hover { transform: translateY(-2px); box-shadow: 0 14px 30px rgba(16, 185, 129, 0.35); }
+
+    .status-msg { margin-top: 16px; text-align: center; font-weight: 600; font-size: 0.95rem; }
+
+    footer { border-top: 1px solid var(--border); padding: 32px 0; color: var(--muted); font-size: 0.9rem; }
+    .footer-inner { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; }
+    .footer-links { display: flex; gap: 18px; }
+    .footer-links a { color: var(--muted); text-decoration: none; }
+    .footer-links a:hover { color: var(--blue); }
+
+    @media (max-width: 640px) { .contact-box { padding: 26px; } h1 { font-size: 1.8rem; } }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container nav">
+      <a href="index.html" class="brand">
+        <img src="logo_cx.png" alt="CoreNox Industries Logo" />
+        <div>CoreNox <span>Industries</span></div>
+      </a>
+      <nav class="nav-links">
+        <a href="index.html">← Startseite</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="contact-box">
+      <h1>Kontakt aufnehmen</h1>
+      <p class="subtitle">
+        Hast du Fragen zu <strong>CoreNox Chrono</strong>, Feedback zu kommenden Modulen oder eine geschäftliche Anfrage? Schreib uns direkt – wir antworten schnellstmöglich.
+      </p>
+
+      <form id="contact-form">
+        <input type="hidden" name="access_key" value="af0123be-6c0e-460d-91cf-e8561d651ec6" />
+        <input type="hidden" name="subject" value="Neue Kontaktanfrage über CoreNox Industries" />
+        <input type="checkbox" name="botcheck" style="display: none;" />
+
+        <div class="form-group">
+          <label for="name">Name</label>
+          <input type="text" id="name" name="name" placeholder="Dein Name" required />
+        </div>
+
+        <div class="form-group">
+          <label for="email">E-Mail-Adresse</label>
+          <input type="email" id="email" name="email" placeholder="deine@email.de" required />
+        </div>
+
+        <div class="form-group">
+          <label for="topic">Betreff / Thema</label>
+          <select id="topic" name="topic">
+            <option value="Allgemeine Anfrage">Allgemeine Anfrage</option>
+            <option value="Support – CoreNox Chrono">Support – CoreNox Chrono</option>
+            <option value="Feedback & Ideen">Feedback &amp; Ideen</option>
+            <option value="Kooperation / Geschäftlich">Kooperation / Geschäftlich</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="message">Nachricht</label>
+          <textarea id="message" name="message" placeholder="Wie können wir dir helfen?" required></textarea>
+        </div>
+
+        <button type="submit" class="btn-submit" id="submit-btn">✉ Nachricht absenden</button>
+        <div class="status-msg" id="status-msg"></div>
+      </form>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div>© 2026 CoreNox Industries • Eine Marke von Sedrid &amp; Exposito Entertainment</div>
+      <div class="footer-links">
+        <a href="index.html">Startseite</a>
+        <a href="impressum.html">Impressum</a>
+        <a href="datenschutz.html">Datenschutz</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const form = document.getElementById("contact-form");
+      const status = document.getElementById("status-msg");
+      const btn = document.getElementById("submit-btn");
+      const endpoint = "https://api." + "web" + "3forms.com/submit";
+
+      form.addEventListener("submit", function (e) {
+        e.preventDefault();
+        btn.disabled = true;
+        btn.textContent = "Wird gesendet…";
+        status.textContent = "";
+
+        const formData = new FormData(form);
+        const object = Object.fromEntries(formData);
+        const json = JSON.stringify(object);
+
+        fetch(endpoint, {
+          method: "POST",
+          headers: { "Content-Type": "application/json", "Accept": "application/json" },
+          body: json
+        })
+          .then(async function (response) {
+            const data = await response.json();
+            if (response.status === 200) {
+              status.style.color = "#10B981";
+              status.textContent = "✓ Vielen Dank! Deine Nachricht wurde erfolgreich gesendet.";
+              form.reset();
+            } else {
+              status.style.color = "#F59E0B";
+              status.textContent = data.message || "Fehler beim Senden. Bitte versuche es erneut.";
+            }
+          })
+          .catch(function () {
+            status.style.color = "#F59E0B";
+            status.textContent = "Verbindungsfehler. Bitte versuche es später erneut.";
+          })
+          .finally(function () {
+            btn.disabled = false;
+            btn.textContent = "✉ Nachricht absenden";
+          });
+      });
+    })();
+  </script>
+
+</body>
+</html>
