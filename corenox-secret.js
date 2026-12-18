@@ -356,34 +356,7 @@
   }
 
   document.addEventListener("DOMContentLoaded", function () {
-    const footerEls = document.querySelectorAll("footer div, footer p, footer span");
-    let copyTarget = null;
-    footerEls.forEach(function (el) {
-      if (el.children.length === 0 && el.textContent.indexOf("©") !== -1) {
-        copyTarget = el;
-      }
-    });
-
-    if (copyTarget) {
-      const parts = copyTarget.textContent.split("©");
-      copyTarget.textContent = "";
-      copyTarget.appendChild(document.createTextNode(parts[0]));
-      const trig = makeEl("span", "cursor:default;user-select:none;", "©");
-      copyTarget.appendChild(trig);
-      copyTarget.appendChild(document.createTextNode(parts.slice(1).join("©")));
-
-      let adminClicks = 0;
-      let adminTimer = null;
-      trig.addEventListener("click", function () {
-        adminClicks++;
-        clearTimeout(adminTimer);
-        adminTimer = setTimeout(function () { adminClicks = 0; }, 3000);
-        if (adminClicks >= 7) {
-          adminClicks = 0;
-          window.location.href = "admin.html";
-        }
-      });
-    }
+   
 
     const brandLink = document.querySelector("header .brand");
     if (brandLink) {
